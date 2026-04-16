@@ -1,0 +1,138 @@
+# Project: trimp
+# Makefile created by Dev-C++ 4.9.9.2
+
+CPP  = g++.exe
+CC   = gcc.exe
+WINDRES = windres.exe
+RES  = trimp_private.res
+OBJ  = src/non_gui/atlc.o src/non_gui/set_data_to_sensible_starting_values.o src/non_gui/memory.o src/non_gui/get_options.o src/non_gui/print_copyright.o src/non_gui/exit_with_msg_and_exit_code.o src/non_gui/usage_atlc.o src/non_gui/read_bitmap_file_headers.o src/non_gui/setup_arrays.o src/non_gui/set_oddity_from_Greens_paper.o src/non_gui/do_fd_calculation.o src/non_gui/finite_difference_single_threaded.o src/non_gui/check_for_shorts.o src/non_gui/print_data_for_two_conductor_lines.o src/non_gui/write_fields_for_directional_couplers.o src/non_gui/write_fields_for_two_conductor_lines.o src/non_gui/print_data_for_directional_couplers.o src/non_gui/update_voltage_array.o src/non_gui/swap_conductor_voltages.o src/non_gui/find_electric_fields.o src/non_gui/get_file_pointer_with_right_filename.o src/non_gui/calculate_colour_data.o src/non_gui/find_energy_per_metre.o src/non_gui/find_maximum_values.o src/gui/browser_log.o src/gui/trimp_fltk.o src/gui/main.o src/gui/diff_pair_broad.o src/gui/fltk_if.o src/gui/input_bmp.o src/gui/single_end_trace.o src/gui/output_bmp.o src/non_gui/write_bitmap_out.o src/non_gui/align_bitmap_image.o src/gui/coplanar_diff.o src/gui/coplanar_se.o $(RES)
+LINKOBJ  = src/non_gui/atlc.o src/non_gui/set_data_to_sensible_starting_values.o src/non_gui/memory.o src/non_gui/get_options.o src/non_gui/print_copyright.o src/non_gui/exit_with_msg_and_exit_code.o src/non_gui/usage_atlc.o src/non_gui/read_bitmap_file_headers.o src/non_gui/setup_arrays.o src/non_gui/set_oddity_from_Greens_paper.o src/non_gui/do_fd_calculation.o src/non_gui/finite_difference_single_threaded.o src/non_gui/check_for_shorts.o src/non_gui/print_data_for_two_conductor_lines.o src/non_gui/write_fields_for_directional_couplers.o src/non_gui/write_fields_for_two_conductor_lines.o src/non_gui/print_data_for_directional_couplers.o src/non_gui/update_voltage_array.o src/non_gui/swap_conductor_voltages.o src/non_gui/find_electric_fields.o src/non_gui/get_file_pointer_with_right_filename.o src/non_gui/calculate_colour_data.o src/non_gui/find_energy_per_metre.o src/non_gui/find_maximum_values.o src/gui/browser_log.o src/gui/trimp_fltk.o src/gui/main.o src/gui/diff_pair_broad.o src/gui/fltk_if.o src/gui/input_bmp.o src/gui/single_end_trace.o src/gui/output_bmp.o src/non_gui/write_bitmap_out.o src/non_gui/align_bitmap_image.o src/gui/coplanar_diff.o src/gui/coplanar_se.o $(RES)
+LIBS =  -L"C:/Dev-Cpp/lib" ../../lib/libfltk.a -lfltk_images -lgdi32 -lole32 -lwsock32 -lcomctl32 -luuid -lsupc++ -lm    -s 
+INCS =  -I"C:/Dev-Cpp/include" 
+CXXINCS =  -I"C:/Dev-Cpp/lib/gcc/mingw32/3.4.2/include"  -I"C:/Dev-Cpp/include/c++/3.4.2/backward"  -I"C:/Dev-Cpp/include/c++/3.4.2/mingw32"  -I"C:/Dev-Cpp/include/c++/3.4.2"  -I"C:/Dev-Cpp/include" 
+BIN  = mdtlc.exe
+CXXFLAGS = $(CXXINCS) -mno-cygwin  -DWIN32 -mwindows   -fexceptions -fexpensive-optimizations -O1
+CFLAGS = $(INCS) -mno-cygwin   -DWIN32 -mwindows     -fexceptions -fexpensive-optimizations -O1
+RM = rm -f
+
+.PHONY: all all-before all-after clean clean-custom
+
+all: all-before mdtlc.exe all-after
+
+
+clean: clean-custom
+	${RM} $(OBJ) $(BIN)
+
+$(BIN): $(OBJ)
+	$(CPP) $(LINKOBJ) -o "mdtlc.exe" $(LIBS)
+
+src/non_gui/atlc.o: src/non_gui/atlc.c
+	$(CPP) -c src/non_gui/atlc.c -o src/non_gui/atlc.o $(CXXFLAGS)
+
+src/non_gui/set_data_to_sensible_starting_values.o: src/non_gui/set_data_to_sensible_starting_values.c
+	$(CPP) -c src/non_gui/set_data_to_sensible_starting_values.c -o src/non_gui/set_data_to_sensible_starting_values.o $(CXXFLAGS)
+
+src/non_gui/memory.o: src/non_gui/memory.c
+	$(CPP) -c src/non_gui/memory.c -o src/non_gui/memory.o $(CXXFLAGS)
+
+src/non_gui/get_options.o: src/non_gui/get_options.c
+	$(CPP) -c src/non_gui/get_options.c -o src/non_gui/get_options.o $(CXXFLAGS)
+
+src/non_gui/print_copyright.o: src/non_gui/print_copyright.c
+	$(CPP) -c src/non_gui/print_copyright.c -o src/non_gui/print_copyright.o $(CXXFLAGS)
+
+src/non_gui/exit_with_msg_and_exit_code.o: src/non_gui/exit_with_msg_and_exit_code.c
+	$(CPP) -c src/non_gui/exit_with_msg_and_exit_code.c -o src/non_gui/exit_with_msg_and_exit_code.o $(CXXFLAGS)
+
+src/non_gui/usage_atlc.o: src/non_gui/usage_atlc.c
+	$(CPP) -c src/non_gui/usage_atlc.c -o src/non_gui/usage_atlc.o $(CXXFLAGS)
+
+src/non_gui/read_bitmap_file_headers.o: src/non_gui/read_bitmap_file_headers.c
+	$(CPP) -c src/non_gui/read_bitmap_file_headers.c -o src/non_gui/read_bitmap_file_headers.o $(CXXFLAGS)
+
+src/non_gui/setup_arrays.o: src/non_gui/setup_arrays.c
+	$(CPP) -c src/non_gui/setup_arrays.c -o src/non_gui/setup_arrays.o $(CXXFLAGS)
+
+src/non_gui/set_oddity_from_Greens_paper.o: src/non_gui/set_oddity_from_Greens_paper.c
+	$(CPP) -c src/non_gui/set_oddity_from_Greens_paper.c -o src/non_gui/set_oddity_from_Greens_paper.o $(CXXFLAGS)
+
+src/non_gui/do_fd_calculation.o: src/non_gui/do_fd_calculation.c
+	$(CPP) -c src/non_gui/do_fd_calculation.c -o src/non_gui/do_fd_calculation.o $(CXXFLAGS)
+
+src/non_gui/finite_difference_single_threaded.o: src/non_gui/finite_difference_single_threaded.c
+	$(CPP) -c src/non_gui/finite_difference_single_threaded.c -o src/non_gui/finite_difference_single_threaded.o $(CXXFLAGS)
+
+src/non_gui/check_for_shorts.o: src/non_gui/check_for_shorts.c
+	$(CPP) -c src/non_gui/check_for_shorts.c -o src/non_gui/check_for_shorts.o $(CXXFLAGS)
+
+src/non_gui/print_data_for_two_conductor_lines.o: src/non_gui/print_data_for_two_conductor_lines.c
+	$(CPP) -c src/non_gui/print_data_for_two_conductor_lines.c -o src/non_gui/print_data_for_two_conductor_lines.o $(CXXFLAGS)
+
+src/non_gui/write_fields_for_directional_couplers.o: src/non_gui/write_fields_for_directional_couplers.c
+	$(CPP) -c src/non_gui/write_fields_for_directional_couplers.c -o src/non_gui/write_fields_for_directional_couplers.o $(CXXFLAGS)
+
+src/non_gui/write_fields_for_two_conductor_lines.o: src/non_gui/write_fields_for_two_conductor_lines.c
+	$(CPP) -c src/non_gui/write_fields_for_two_conductor_lines.c -o src/non_gui/write_fields_for_two_conductor_lines.o $(CXXFLAGS)
+
+src/non_gui/print_data_for_directional_couplers.o: src/non_gui/print_data_for_directional_couplers.c
+	$(CPP) -c src/non_gui/print_data_for_directional_couplers.c -o src/non_gui/print_data_for_directional_couplers.o $(CXXFLAGS)
+
+src/non_gui/update_voltage_array.o: src/non_gui/update_voltage_array.c
+	$(CPP) -c src/non_gui/update_voltage_array.c -o src/non_gui/update_voltage_array.o $(CXXFLAGS)
+
+src/non_gui/swap_conductor_voltages.o: src/non_gui/swap_conductor_voltages.c
+	$(CPP) -c src/non_gui/swap_conductor_voltages.c -o src/non_gui/swap_conductor_voltages.o $(CXXFLAGS)
+
+src/non_gui/find_electric_fields.o: src/non_gui/find_electric_fields.c
+	$(CPP) -c src/non_gui/find_electric_fields.c -o src/non_gui/find_electric_fields.o $(CXXFLAGS)
+
+src/non_gui/get_file_pointer_with_right_filename.o: src/non_gui/get_file_pointer_with_right_filename.c
+	$(CPP) -c src/non_gui/get_file_pointer_with_right_filename.c -o src/non_gui/get_file_pointer_with_right_filename.o $(CXXFLAGS)
+
+src/non_gui/calculate_colour_data.o: src/non_gui/calculate_colour_data.c
+	$(CPP) -c src/non_gui/calculate_colour_data.c -o src/non_gui/calculate_colour_data.o $(CXXFLAGS)
+
+src/non_gui/find_energy_per_metre.o: src/non_gui/find_energy_per_metre.c
+	$(CPP) -c src/non_gui/find_energy_per_metre.c -o src/non_gui/find_energy_per_metre.o $(CXXFLAGS)
+
+src/non_gui/find_maximum_values.o: src/non_gui/find_maximum_values.c
+	$(CPP) -c src/non_gui/find_maximum_values.c -o src/non_gui/find_maximum_values.o $(CXXFLAGS)
+
+src/gui/browser_log.o: src/gui/browser_log.cpp
+	$(CPP) -c src/gui/browser_log.cpp -o src/gui/browser_log.o $(CXXFLAGS)
+
+src/gui/trimp_fltk.o: src/gui/trimp_fltk.cxx
+	$(CPP) -c src/gui/trimp_fltk.cxx -o src/gui/trimp_fltk.o $(CXXFLAGS)
+
+src/gui/main.o: src/gui/main.cpp
+	$(CPP) -c src/gui/main.cpp -o src/gui/main.o $(CXXFLAGS)
+
+src/gui/diff_pair_broad.o: src/gui/diff_pair_broad.c
+	$(CPP) -c src/gui/diff_pair_broad.c -o src/gui/diff_pair_broad.o $(CXXFLAGS)
+
+src/gui/fltk_if.o: src/gui/fltk_if.cpp
+	$(CPP) -c src/gui/fltk_if.cpp -o src/gui/fltk_if.o $(CXXFLAGS)
+
+src/gui/input_bmp.o: src/gui/input_bmp.cpp
+	$(CPP) -c src/gui/input_bmp.cpp -o src/gui/input_bmp.o $(CXXFLAGS)
+
+src/gui/single_end_trace.o: src/gui/single_end_trace.c
+	$(CPP) -c src/gui/single_end_trace.c -o src/gui/single_end_trace.o $(CXXFLAGS)
+
+src/gui/output_bmp.o: src/gui/output_bmp.cpp
+	$(CPP) -c src/gui/output_bmp.cpp -o src/gui/output_bmp.o $(CXXFLAGS)
+
+src/non_gui/write_bitmap_out.o: src/non_gui/write_bitmap_out.c
+	$(CPP) -c src/non_gui/write_bitmap_out.c -o src/non_gui/write_bitmap_out.o $(CXXFLAGS)
+
+src/non_gui/align_bitmap_image.o: src/non_gui/align_bitmap_image.c
+	$(CPP) -c src/non_gui/align_bitmap_image.c -o src/non_gui/align_bitmap_image.o $(CXXFLAGS)
+
+src/gui/coplanar_diff.o: src/gui/coplanar_diff.c
+	$(CPP) -c src/gui/coplanar_diff.c -o src/gui/coplanar_diff.o $(CXXFLAGS)
+
+src/gui/coplanar_se.o: src/gui/coplanar_se.c
+	$(CPP) -c src/gui/coplanar_se.c -o src/gui/coplanar_se.o $(CXXFLAGS)
+
+trimp_private.res: trimp_private.rc 
+	$(WINDRES) -i trimp_private.rc --input-format=rc -o trimp_private.res -O coff 

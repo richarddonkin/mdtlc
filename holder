@@ -1,0 +1,109 @@
+/                            while ( temp_ptr > input_bmp ) {
+//                                  temp_ptr -= 3*horizontal_pix;
+//                                  // left side
+////                                  if ( (i - smt_pix) >=0 && (i - smt_pix) < smt_open_off_pix &&
+////                                       (i - smt_pix) > smt_open_off_pix + smt_open_width_pix ) {
+////                                            if ( test_pix( temp_ptr - 3*smt_pix , &material_color[MATERIAL_AIR] )==0 ) {
+////                                              set_pix( temp_ptr , &material_color[MATERIAL_SMT] );
+////                                              }
+////                                            }
+//                                  if ( (i - smt_pix) >=0 && (i - smt_pix) < smt_open_off_pix &&
+//                                       (i - smt_pix) > smt_open_off_pix + smt_open_width_pix ) {
+//                                            if ( test_pix( temp_ptr - 3*smt_pix , &material_color[MATERIAL_AIR] )==0 ) {
+//                                              set_pix( temp_ptr , &material_color[MATERIAL_SMT] );
+//                                              }
+//                                            }
+//                                  // right side
+//                                  if ( (i + smt_pix) < horizontal_pix && (i + smt_pix) < smt_open_off_pix &&
+//                                       (i + smt_pix) > smt_open_off_pix + smt_open_width_pix ) {
+//                                            if ( test_pix( temp_ptr + 3*smt_pix , &material_color[MATERIAL_AIR] )==0 ) {
+//                                              set_pix( temp_ptr , &material_color[MATERIAL_SMT] );
+//                                              }
+//                                            }
+//                                  }   
+
+/                   // draw in the glass weave (approx)
+//                   weave_pitch = 1000*1/60/thou_per_pix;
+////                   weave_pix_thread = ((100.0-lam1_resin_content->value())/100.0)*weave_pitch;
+//                   weave_pix_thread = ((100.0-lam2_resin_content->value())/100.0)/(1-GLA_POROSITY)*weave_pitch;
+//                   row_count=0;
+//                   row_offset=0;
+//                   base_offset =0;
+//                   counter_mod4=0; 
+//                   current_row = temp_ptr;
+//                   while ( current_row < last_row ) {
+//                        fill_part_dotted_line( current_row  , row_offset , 
+//                                weave_pix_thread, 3 , 1 , counter_mod4,
+//                                &material_color[MATERIAL_LAM2_GLA], &material_color[MATERIAL_LAM2_RES] );
+////                         fill_part_line( current_row , row_offset , weave_pix_thread , &material_color[MATERIAL_LAM2_GLA]);
+//                         if ( row_offset >= horizontal_pix ) {
+//
+//                              current_row += 3*horizontal_pix;
+//                              row_count++;
+//                              if ( row_count > GLA_LAYER_SWITCH ) {
+//                                   row_count = 0;
+//                                   if ( base_offset == 0 ) {
+//                                        base_offset = weave_pitch/2;
+//                                        }
+//                                   else {
+//                                        base_offset = 0;
+//                                        }
+//                                   }
+//                              row_offset = base_offset;
+//                              } // end check if end of current row
+//                         else {
+//                              row_offset += weave_pitch;
+//                              }
+//                         if (counter_mod4 == 0 )      counter_mod4 = 2;
+//                         else if (counter_mod4 == 2 ) counter_mod4 = 1;
+//                         else if (counter_mod4 == 1 ) counter_mod4 = 3;
+//                         else if (counter_mod4 == 3 ) counter_mod4 = 0;
+//                         }
+
+
+      if ( lam2_same->value() == 1 ) { 
+          lam2_thickness->value(lam1_thk_o->value()) ;
+          lam2_thk_o->value(lam1_thk_o->value()) ;
+          }
+       else {
+          lam2_thickness->value(lam2_thk_o->value()) ;
+          }
+
+
+                // drop down coating
+                 i = 0;
+                 while ( i < horizontal_pix ) {
+                       if ( smt_open_width_pix == 0 ||
+                                   (i < smt_open_off_pix || i > smt_open_off_pix + smt_open_width_pix ) ) {
+                            j = 0;
+                            temp_ptr = smt_row + 3*i;
+                            // go 'down' in search for solid surface
+                            while ( j < vertical_pix - smt_pix ) {
+                                  //printf("material color %i %i\n",j,test_pix( temp_ptr , &material_color[MATERIAL_AIR] ));
+                                  if ( test_pix( temp_ptr , &material_color[MATERIAL_AIR] )==0 ) {
+                                       // found surface
+                                       break;
+                                       }
+                                  else {
+                                      j++;
+                                      temp_ptr+=3*horizontal_pix;  // down one more line
+                                      }
+                                  }
+                            // start coating in up direction
+                            j = 0;
+//                            while ( j < smt_pix ) {
+//                                  temp_ptr -= 3*horizontal_pix;  // move up one line
+//                                  set_pix( temp_ptr , &material_color[MATERIAL_SMT] );
+//                                  j++;
+//                                  }
+                            j = 0;
+                            temp_ptr -= 3*horizontal_pix;  // move up one line
+                            set_pix( temp_ptr , &material_color[MATERIAL_SMT] );
+                            j++;
+                            
+                               
+                      //      // also do sidewall coatings
+
+                            }
+                       i++;
+                       }

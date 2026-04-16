@@ -1,0 +1,35 @@
+/* THIS FILE WILL BE OVERWRITTEN BY DEV-C++ */
+/* DO NOT EDIT! */
+
+#include <windows.h> // include for version info constants
+
+
+//
+// TO CHANGE VERSION INFORMATION, EDIT PROJECT OPTIONS...
+//
+1 VERSIONINFO
+FILEVERSION 0,2,1,113
+PRODUCTVERSION 0,2,1,113
+FILETYPE VFT_APP
+{
+  BLOCK "StringFileInfo"
+	 {
+		 BLOCK "100904E4"
+		 {
+			 VALUE "CompanyName", "Hot Wire Technologies"
+			 VALUE "FileVersion", ""
+			 VALUE "FileDescription", "2D PCB Impedance Calculator"
+			 VALUE "InternalName", ""
+			 VALUE "LegalCopyright", "Kirby Goulet 2007"
+			 VALUE "LegalTrademarks", ""
+			 VALUE "OriginalFilename", ""
+			 VALUE "ProductName", "MDTLC"
+			 VALUE "ProductVersion", ""
+		 }
+	 }
+  BLOCK "VarFileInfo"
+	 {
+		 VALUE "Translation", 0x1009, 1252
+	 }
+}
+

@@ -1,0 +1,521 @@
+# data file for the Fltk User Interface Designer (fluid)
+version 1.0106 
+header_name {.h} 
+code_name {.cxx}
+decl {\#include <cstdlib>} {} 
+
+decl {\#include <stdio.h>} {} 
+
+decl {\#include <string.h>} {} 
+
+decl {\#include <FL/Fl_File_Chooser.H>} {} 
+
+decl {\#include "trimp.h"} {} 
+
+decl {\#include "button_callbacks.h"} {} 
+
+Function {make_window()} {open
+} {
+  Fl_Window main_panel {
+    label {Transmission Line Analysis}
+    xywh {498 118 885 648} type Double when 0 visible
+  } {
+    Fl_Menu_Bar {} {
+      xywh {0 0 885 25}
+    } {
+      submenu {} {
+        label File open
+        xywh {0 0 100 20}
+      } {
+        menuitem import_values {
+          label Import
+          callback {char *select_file;
+select_file = fl_file_chooser("Import File","bmp (*.bmp)\\t",NULL,0);
+fc_callback( select_file );
+//      input_target->take_focus();
+//      input_target->value("");
+btn_analyze->deactivate();}
+          xywh {0 0 100 20}
+          code0 {\#include <FL/Fl_File_Chooser.H>}
+          code1 {extern void fc_callback( char* filename);}
+        }
+        menuitem {} {
+          label Quit
+          callback {exit(0);}
+          xywh {0 0 100 20}
+        }
+      }
+      submenu {} {
+        label Options open
+        xywh {0 0 100 20}
+      } {
+        menuitem {} {
+          label Configure
+          callback {config_window->show();}
+          xywh {0 0 100 20}
+        }
+      }
+      submenu {} {
+        label Help open
+        xywh {5 5 100 20}
+      } {
+        menuitem {} {
+          label About
+          callback {about_window->show();}
+          xywh {0 0 100 20}
+        }
+      }
+    }
+    Fl_Tabs {} {
+      xywh {20 35 1940 1465} align 0
+    } {
+      Fl_Group {} {
+        label {Stackup Definition} open
+        xywh {35 65 845 555}
+      } {
+        Fl_Scroll {} {
+          label {Reference Diagram}
+          xywh {60 90 550 490} type BOTH_ALWAYS box THIN_DOWN_BOX
+        } {
+          Fl_Box ref_diagram {
+            label label
+            xywh {85 115 515 465}
+          }
+        }
+        Fl_Check_Button {} {
+          label {Top Solder Mask}
+          xywh {730 95 20 25} down_box DOWN_BOX align 4
+        }
+        Fl_Check_Button {} {
+          label {Top Plane}
+          xywh {730 125 25 25} down_box DOWN_BOX value 1 align 4
+        }
+        Fl_Check_Button {} {
+          label {Laminate 1}
+          xywh {730 155 25 25} down_box DOWN_BOX value 1 align 4
+        }
+        Fl_Choice {} {
+          label Signal
+          xywh {665 215 135 25} down_box BORDER_BOX
+        } {
+          menuitem {} {
+            label {Edge Diff Pair}
+            xywh {0 0 100 20}
+          }
+        }
+        Fl_Button {} {
+          label Edit
+          xywh {830 95 35 25}
+        }
+        Fl_Value_Input {} {
+          label Thickness
+          xywh {765 95 45 25} align 1
+        }
+        Fl_Button {} {
+          label Edit
+          xywh {830 125 35 25}
+        }
+        Fl_Value_Input {} {
+          xywh {765 125 45 25} align 1
+        }
+        Fl_Button {} {
+          label Edit
+          xywh {830 155 35 25}
+        }
+        Fl_Value_Input {} {
+          xywh {765 155 45 25} align 1
+        }
+        Fl_Check_Button {} {
+          label {Laminate 2}
+          xywh {730 365 25 25} down_box DOWN_BOX value 1 align 4
+        }
+        Fl_Button {} {
+          label Edit
+          xywh {830 365 35 25}
+        }
+        Fl_Value_Input {} {
+          label Thickness
+          xywh {765 365 45 25} align 1
+        }
+        Fl_Check_Button {} {
+          label {Bottom Plane}
+          xywh {730 395 25 25} down_box DOWN_BOX value 1 align 4
+        }
+        Fl_Button {} {
+          label Edit
+          xywh {830 395 35 25}
+        }
+        Fl_Value_Input {} {
+          xywh {765 395 45 25} align 1
+        }
+        Fl_Check_Button {} {
+          label {Bot Solder Mask}
+          xywh {730 425 20 25} down_box DOWN_BOX align 4
+        }
+        Fl_Button {} {
+          label Edit
+          xywh {830 425 35 25}
+        }
+        Fl_Value_Input {} {
+          xywh {765 425 45 25} align 1
+        }
+        Fl_Value_Input {} {
+          label {Trace Width (at bottom)}
+          xywh {820 255 45 25} minimum 1 maximum 100 step 0.1 value 4
+        }
+        Fl_Value_Input {} {
+          label {Trace Separation (at bottom)}
+          xywh {820 285 45 25} minimum 1 maximum 100 step 0.1 value 4
+        }
+        Fl_Button {} {
+          label Edit
+          xywh {830 215 35 25}
+        }
+      }
+      Fl_Group {} {
+        label Log open
+        xywh {25 60 855 570} hide
+      } {
+        Fl_Button {} {
+          label {Import BMP}
+          callback {char *select_file;
+select_file = fl_file_chooser("Import File","bmp (*.bmp)\\t",NULL,0);
+fc_callback( select_file );
+//      input_target->take_focus();
+//      input_target->value("");
+btn_analyze->deactivate();}
+          xywh {650 155 115 25}
+          code0 {\#include <FL/Fl_File_Chooser.H>}
+          code1 {extern void fc_callback( char* filename);}
+        }
+        Fl_Browser main_log {
+          label {Computation Log}
+          callback {//int i,j,l;
+//i=o->size();
+//j=1;
+//while (i<j ) 
+//{
+//  l=strlen(o->text(j));
+//  Fl::copy(o->text(j),l,1);
+//  j++;
+//}
+//copy2paste();   // copy selected lines to paste buffer}
+          xywh {40 120 550 460} type Multi align 5
+        }
+        Fl_Button {} {
+          label Check
+          callback {button_check_bmp( );}
+          xywh {650 282 115 25}
+        }
+        Fl_Button btn_analyze {
+          label Analyze
+          callback {button_analyze();}
+          xywh {650 329 115 25} color 10 labelcolor 41 deactivate
+        }
+      }
+      Fl_Group {} {
+        label {Input Bitmap}
+        callback {int ix;
+int iy;
+ix = current_density_plot_s->xposition();
+iy = current_density_plot_s->yposition();
+copper_plane_s->position(ix,iy);} open
+        xywh {25 60 1935 1440} hide
+      } {
+        Fl_Scroll copper_plane_s {
+          label {Input Bitmap Image} open
+          xywh {40 90 1920 1410} type BOTH_ALWAYS box THIN_DOWN_BOX
+        } {
+          Fl_Box copper_plane {
+            xywh {360 300 1600 1200}
+            code0 {\#include <FL/Fl_BMP_Image.H>}
+          }
+        }
+      }
+      Fl_Group {} {
+        label {Output Image}
+        callback {int ix;
+int iy;
+ix = copper_plane_s->xposition();
+iy = copper_plane_s->yposition();
+current_density_plot_s->position(ix,iy);} open
+        xywh {25 60 1935 1440} hide
+      } {
+        Fl_Button {} {
+          label Plot
+          callback {button_plot();}
+          xywh {750 65 65 25} color 10
+        }
+        Fl_Scroll current_density_plot_s {open
+          xywh {40 90 1920 1410} type BOTH_ALWAYS box THIN_DOWN_BOX
+        } {
+          Fl_Box current_density_plot {
+            xywh {360 300 1600 1200} align 16
+          }
+        }
+      }
+    }
+  }
+} 
+
+Function {make_about_window()} {} {
+  Fl_Window {} {
+    label {Transmission Line} open
+    xywh {836 402 254 300} type Double hide
+  } {
+    Fl_Box {} {
+      label {Transmission Line Analysis}
+      xywh {25 10 190 25}
+    }
+    Fl_Box {} {
+      label {Copyright 2007}
+      xywh {25 35 190 25}
+    }
+    Fl_Box {} {
+      label {Kirby Goulet}
+      xywh {25 60 190 25}
+    }
+    Fl_Box {} {
+      label VER_STRING
+      xywh {25 85 190 25}
+      code0 {o->label(VER_STRING);}
+    }
+    Fl_Button about_close {
+      label CLOSE
+      callback {((Fl_Window*)(o->parent()))->hide();}
+      xywh {25 215 190 25} color 46 labelcolor 32
+    }
+    Fl_Box {} {
+      label {kgoulet@@ieee.org}
+      xywh {30 245 185 25} labelsize 12
+    }
+    Fl_Box {} {
+      label {Uses:}
+      xywh {25 150 190 25}
+    }
+    Fl_Box {} {
+      label {fltk - fltk.org}
+      xywh {25 170 190 25}
+    }
+    Fl_Box {} {
+      label {All Rights Reserved}
+      xywh {30 120 180 25} color 55
+    }
+  }
+} 
+
+Function {make_config_window()} {} {
+  Fl_Window {} {
+    label {Configuration Settings} open
+    xywh {426 282 542 410} type Double hide modal
+  } {
+    Fl_Tabs {} {open
+      xywh {25 25 495 315} align 2
+    } {
+      Fl_Group {} {
+        label {Panel 1} open
+        xywh {40 55 460 270}
+      } {
+        Fl_Box {} {
+          label {Future Expansion}
+          xywh {135 120 20 25} labelfont 1
+        }
+      }
+    }
+    Fl_Button {} {
+      label {Close Panel}
+      callback {((Fl_Window*)(o->parent()))->hide();}
+      xywh {390 360 125 25}
+    }
+  }
+} 
+
+decl {Fl_Double_Window* main_window;} {public
+} 
+
+decl {Fl_Double_Window* about_window;} {public
+} 
+
+decl {Fl_Double_Window* config_window;} {public
+} 
+
+decl {Fl_File_Chooser* fc;} {public
+} 
+
+Function {make_layer_sm_window()} {open
+} {
+  Fl_Window {} {
+    label {Solder Mask}
+    xywh {275 370 305 294} type Double hide
+  } {
+    Fl_Button {} {
+      label CLOSE
+      xywh {215 255 70 25}
+    }
+    Fl_Group {} {
+      label {Solder Mask Top} open
+      xywh {20 25 265 220} box THIN_UP_BOX align 5
+    } {
+      Fl_Value_Input {} {
+        label Thickness selected
+        xywh {80 50 60 25} align 5 maximum 4 step 0.1 value 0.1
+      }
+      Fl_Value_Input {} {
+        label Er
+        xywh {195 50 55 25} align 1 minimum 1 maximum 8 step 0.1 value 3.5
+      }
+      Fl_Value_Input {} {
+        label {Opening X Offset}
+        xywh {195 85 55 25} maximum 100 step 0.1
+      }
+      Fl_Value_Input {} {
+        label {Opening Width}
+        xywh {195 120 55 25} step 0.1
+      }
+      Fl_Value_Slider sm_fill_type {
+        label {Fill Method}
+        xywh {25 175 240 25} type Horizontal align 1 maximum 100 step 1 value 50
+      }
+      Fl_Box {} {
+        label Straight
+        xywh {65 205 45 25}
+      }
+      Fl_Box {} {
+        label Conformal
+        xywh {215 205 25 25}
+      }
+    }
+  }
+} 
+
+Function {make_layer_cu_plane_window()} {} {
+  Fl_Window {} {
+    label {Copper Plane}
+    xywh {-32000 -32000 313 252} type Double hide
+  } {
+    Fl_Button {} {
+      label CLOSE
+      xywh {225 210 70 25}
+    }
+    Fl_Group {} {
+      label {Copper Plane Top} open
+      xywh {25 30 270 165} box THIN_UP_BOX align 5
+    } {
+      Fl_Value_Input {} {
+        label Thickness
+        xywh {220 40 60 25} maximum 4 step 0.05 value 1.35
+      }
+      Fl_Value_Input {} {
+        label {Opening X Offset}
+        xywh {220 70 60 25} maximum 100 step 0.1
+      }
+      Fl_Value_Input {} {
+        label {Opening Width (at bottom)}
+        xywh {220 100 60 25} step 0.1
+      }
+      Fl_Value_Input {} {
+        label {Etchback (from bottom)}
+        xywh {220 130 60 25} minimum -1 step 0.1
+      }
+      Fl_Value_Input {} {
+        label {Er Filler}
+        xywh {220 160 60 25} minimum 1 maximum 10 step 0.1 value 3.2
+      }
+    }
+  }
+} 
+
+Function {make_layer_laminate_window()} {} {
+  Fl_Window {} {
+    label Laminate open
+    xywh {-32000 -32000 317 212} type Double hide
+  } {
+    Fl_Button {} {
+      label CLOSE
+      xywh {225 175 70 25}
+    }
+    Fl_Group {} {
+      label {Laminate Layer 1} open
+      xywh {25 20 270 140} box THIN_UP_BOX align 5
+    } {
+      Fl_Value_Input {} {
+        label Thickness
+        xywh {220 30 60 25} maximum 65 step 0.1 value 10
+      }
+      Fl_Value_Input {} {
+        label {Er Resin}
+        xywh {220 60 60 25} minimum 1 maximum 5 step 0.1 value 3.2
+      }
+      Fl_Value_Input {} {
+        label {Er Glass}
+        xywh {220 90 60 25} minimum 1 maximum 7 step 0.1 value 6
+      }
+      Fl_Value_Input {} {
+        label {Resin Content (%)}
+        xywh {220 120 60 25} maximum 100 step 0.1 value 55
+      }
+    }
+  }
+} 
+
+Function {make_layer_signal_window()} {} {
+  Fl_Window {} {
+    label {Signal Layer} open
+    xywh {758 591 308 302} type Double hide
+  } {
+    Fl_Button {} {
+      label CLOSE
+      xywh {220 260 70 25}
+    }
+    Fl_Group {} {
+      label {Signal Layer 1}
+      xywh {20 20 270 210} box THIN_UP_BOX align 5
+    } {
+      Fl_Value_Input {} {
+        label Thickness
+        xywh {215 30 60 25} maximum 5 step 0.05 value 1.35
+      }
+      Fl_Value_Input {} {
+        label {Trace 1 Width (bottom)}
+        xywh {215 130 60 25} minimum 1 maximum 100 step 0.1 value 4
+      }
+      Fl_Value_Input {} {
+        label {Trace Etchback}
+        xywh {215 60 60 25} minimum -1 step 0.1
+      }
+      Fl_Value_Input {} {
+        label {Er Filler}
+        xywh {215 90 60 25} minimum 1 maximum 10 step 0.1 value 3.2
+      }
+      Fl_Value_Input {} {
+        label {Trace Separation (at bottom)}
+        xywh {215 160 60 25} minimum 0.1 maximum 100 step 0.1 value 6
+      }
+      Fl_Value_Input {} {
+        label {Trace 2 Width (bottom)}
+        xywh {215 190 60 25} minimum 1 maximum 100 step 0.1 value 4
+      }
+    }
+  }
+} 
+
+decl {Fl_Double_Window* layer_smt;} {public
+} 
+
+decl {Fl_Double_Window* layer_smb;} {public
+} 
+
+decl {Fl_Double_Window* layer_top_plane;} {public
+} 
+
+decl {Fl_Double_Window* layer_bot_plane;} {public
+} 
+
+decl {Fl_Double_Window* layer_lam1;} {public
+} 
+
+decl {Fl_Double_Window* layer_lam2;} {public
+} 
+
+decl {Fl_Double_Window* layer_sig1;} {public
+} 

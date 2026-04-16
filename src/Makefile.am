@@ -1,0 +1,2 @@
+SUBDIRS = non_gui 
+EXTRA_DIST = README 
