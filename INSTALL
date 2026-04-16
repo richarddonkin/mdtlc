@@ -148,6 +148,27 @@ specific options are --with-threads to build a threaded version for
 multi-processor machines. The option --with-gui will not build 
 anything useful. I'm new to C++, so there is only a test program or two. 
 
+Compilation with Dev-C++
+========================
+
+This project can be compiled most easily for Windows using Dev-C++:
+
+    https://sourceforge.net/projects/embarcadero-devcpp/
+
+Note that you need to extract the FLTK source code to a directory fltk-1.3.11/
+alongside the mdtlc/ directory. The FLTK library then needs to be compiled on
+the command line by following the instructions in its file
+"README.MSWindows.txt".
+
+    https://github.com/fltk/fltk/releases/download/release-1.3.11/fltk-1.3.11-source.tar.gz
+
+You can open the MDTLC project file "trimp.dev" in Dev-C++, and select
+"Execute->Compile" in its menus. Note that when I (Richard Donkin) did this,
+it compiled by the executable didn't work.
+
+The following sections are related to compilation of the original project "atlc"
+by David Kirby.
+
 Specifying the System Type
 ==========================
 

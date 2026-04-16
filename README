@@ -1,4 +1,15 @@
+mdtlc - Multiple Dielectric Transmission Line Calculator
+
+This software provides a graphic interface to calculate the characteristic
+impedance and other properties of transmission lines on printed circuit boards.
+This was derived from the "atlc" project by David Kirby (see below).
+
+For compilation instructions, refer to the "INSTALL" file.
+
+The original README for the software "atlc" follows.
+
 atlc - Arbitrary Transmission Line Calculator.
+==============================================
 
 Program for analysing arbitrary transmission lines and directional
 couplers. See HTML documentation in docs/html-docs
