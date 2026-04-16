@@ -178,7 +178,7 @@ char* browser_log::write_log( void ) {
          ret_val = log_name;
          }
     else {
-         ret_val = (char)0;
+         ret_val = (char*)0;
          }
 
     return( ret_val );
