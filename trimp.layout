@@ -1,7 +1,7 @@
 [Editor_28]
-CursorCol=1
-CursorRow=1
-TopLine=1
+CursorCol=26
+CursorRow=181
+TopLine=162
 LeftChar=1
 Open=0
 Top=0
@@ -14,7 +14,7 @@ Open=0
 Top=0
 [Editors]
 Focused=48
-Order=48
+Order=
 [Editor_0]
 Open=0
 Top=0
@@ -207,9 +207,9 @@ LeftChar=1
 [Editor_29]
 Open=0
 Top=0
-CursorCol=1
-CursorRow=30
-TopLine=2
+CursorCol=3
+CursorRow=91
+TopLine=63
 LeftChar=1
 [Editor_30]
 Open=0
@@ -336,9 +336,9 @@ LeftChar=1
 [Editor_48]
 Open=1
 Top=1
-CursorCol=39
-CursorRow=51
-TopLine=51
+CursorCol=35
+CursorRow=78
+TopLine=61
 LeftChar=1
 [Editor_49]
 Open=0
