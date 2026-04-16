@@ -88,7 +88,7 @@ extern Fl_Value_Input *lam_glass_er;
 extern Fl_Value_Input *lam_resin_content;
 extern Fl_Value_Input *lam_loss_tangent;
 Fl_Double_Window* make_layer_laminate_window();
-extern Fl_Double_Window *signal;
+//extern Fl_Double_Window *signal;
 extern Fl_Group *sig_group;
 extern Fl_Value_Input *sig_thickness;
 extern Fl_Value_Input *sig_trace_etchback;
